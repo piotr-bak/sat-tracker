@@ -32,11 +32,11 @@ export function SatelliteMap() {
             initialViewState={{
                 longitude: 14.42,
                 latitude: 50.08,
-                zoom: 1.25,
+                zoom: 0.25,
             }}
             projection={'globe'}
             mapStyle={eoxStyle}
-            minZoom={0}
+            minZoom={-2}
             maxZoom={5}
             style={{ width: '100%', height: '100%' }}
         >
