@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { ScatterplotLayer } from '@deck.gl/layers';
 import { DataFilterExtension } from '@deck.gl/extensions';
 import { LayerExtension } from '@deck.gl/core';
+import type { PickingInfo } from '@deck.gl/core';
 
 // *********************************************
 // TEMP FIX FOR THE DECK.GL OCCLUSION BUG.
@@ -70,7 +71,7 @@ export function useAllSatellitesLayer() {
             extensions: [filter, occlusion],
             filterRange: [1, 1],
             pickable: true,
-            onClick: (info) => {
+            onClick: (info: PickingInfo) => {
                 if (info.index >= 0) {
                     client?.select(info.index);
                     console.log(`${info.index} clicked`);
