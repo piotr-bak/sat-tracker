@@ -7,7 +7,9 @@
         "start": "next start",
         "lint": "eslint",
         "creds": "vercel env pull --yes",
-        "dev": "pnpm run creds && next dev"
+        "dev": "pnpm run creds && next dev",
+        "storybook": "storybook dev -p 6006",
+        "build-storybook": "storybook build"
     },
     "dependencies": {
         "@deck.gl/core": "^9.4.2",
@@ -39,7 +41,20 @@
         "eslint": "^10",
         "eslint-config-next": "16.5.0",
         "eslint-plugin-perfectionist": "^5.14.0",
-        "typescript": "npm:@typescript/typescript6@^6.0.2"
+        "typescript": "npm:@typescript/typescript6@^6.0.2",
+        "storybook": "^11.0.0",
+        "@storybook/nextjs-vite": "^11.0.0",
+        "@chromatic-com/storybook": "latest",
+        "@storybook/addon-vitest": "^11.0.0",
+        "@storybook/addon-a11y": "^11.0.0",
+        "@storybook/addon-docs": "^11.0.0",
+        "@storybook/addon-onboarding": "^11.0.0",
+        "vite": "latest",
+        "eslint-plugin-storybook": "^11.0.0",
+        "vitest": "latest",
+        "@vitest/browser-playwright": "latest",
+        "@vitest/coverage-v8": "latest",
+        "playwright": "latest"
     },
     "packageManager": "pnpm@12.26.0",
     "type": "module"

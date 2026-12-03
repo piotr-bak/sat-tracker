@@ -2,5 +2,6 @@ allowBuilds:
   '@parcel/watcher': true
   sharp: false
   unrs-resolver: false
+  esbuild: true
 minimumReleaseAgeExclude:
   - '@vercel/config@0.15.2'
