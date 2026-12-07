@@ -1,0 +1,58 @@
+@use '../../styles/breakpoints.scss' as rwd;
+
+.logo,
+.actions {
+    display: flex;
+    align-items: center;
+    border: 1px solid red;
+}
+
+.logo {
+    grid-area: logo;
+    justify-content: flex-start;
+}
+
+.search {
+    grid-area: search;
+    border: 1px solid blue;
+}
+
+.actions {
+    grid-area: actions;
+    justify-content: flex-end;
+}
+
+.navbar {
+    isolation: isolate;
+    display: grid;
+    grid-template:
+        'logo actions'
+        'search search'
+        / 1fr auto;
+    grid-template-rows: var(--bar-height) auto;
+    row-gap: var(--bar-gap);
+    column-gap: var(--bar-gap);
+    padding-inline: var(--bar-gap);
+    align-items: center;
+    color: var(--text-color);
+    font: {
+        family: var(--font-family-base);
+        size: 1.5rem;
+    }
+
+    @include rwd.breakpoint('for-tablet-portrait-up') {
+        grid-template:
+            'logo search actions' var(--bar-height)
+            / auto 1fr auto;
+    }
+
+    &::before {
+        content: '';
+        grid-row: 1;
+        grid-column: 1 / -1;
+        background: var(--surface-dark);
+        margin-inline: calc(var(--bar-gap) * -1);
+        align-self: stretch;
+        z-index: -1;
+    }
+}
