@@ -1,0 +1,25 @@
+@use 'sass:map';
+
+/* According to the screen resolution statistics provided by https://gs.statcounter.com, the most common
+device resolutions can be divided into several groups. My intention is for all similar devices to have a
+consistent layout. To achieve this, breakpoints should be strategically placed in "dead zones" – as far
+away from "real-world" resolutions as possible. */
+
+//prettier-ignore
+$breakpoints: (                         //px values assume root font-size of 16px;
+   "for-tablet-portrait-up": 34.375rem, //550px
+   "for-tablet-landscape-up": 60rem,    //960px
+   "for-laptop-up": 68.75rem,           //1100px
+   "for-desktop-up": 93.75rem,          //1500px
+) !default;
+
+@mixin breakpoint($name) {
+    @if not map.has-key($breakpoints, $name) {
+        @warn "Warning: `#{$name}` is not a valid breakpoint name.";
+    } @else {
+        $breakpoint-value: map.get($breakpoints, $name);
+        @media (min-width: $breakpoint-value) {
+            @content;
+        }
+    }
+}
