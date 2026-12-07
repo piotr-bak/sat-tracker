@@ -6,11 +6,10 @@ const CELESTRAK_BASE_URL = 'https://celestrak.org/NORAD/elements/gp.php';
 
 export async function fetchCelesTrakData(): Promise<string> {
     // Prevent local runs from calling the real CelesTrak endpoint
+    // Use a static fixture path to avoid Turbopack's overly broad
+    // filesystem tracing during production builds.
     if (process.env.VERCEL_ENV !== 'production') {
-        return readFile(
-            process.env.GP_FIXTURE_PATH ?? 'fixtures/gp-active.csv',
-            'utf8',
-        );
+        return readFile('fixtures/gp-active.csv', 'utf8');
     }
 
     const baseUrl = CELESTRAK_BASE_URL;
