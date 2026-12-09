@@ -1,6 +1,7 @@
 import type {
     Frame,
-    ProcessedSatRecData,
+    ProcessedState,
+    SatMetadata,
     SatRecProcessingError,
 } from './protocol';
 import type { OmmRecord } from '@/core/shared/omm/schemas';
@@ -15,10 +16,12 @@ import {
     SatRecError,
 } from 'satellite.js';
 import { type Result, err, ok } from '@/core/shared/result';
+import { assert } from '@/core/shared/assert';
+import { parseEpochUtc } from './utils';
 
 export function buildSatelliteRecords(
     data: readonly OmmRecord[],
-): Result<ProcessedSatRecData, SatRecProcessingError> {
+): Result<ProcessedState, SatRecProcessingError> {
     if (data.length === 0) {
         return err({
             message: '[PROCESSOR WORKER] No OMM satellite data provided.',
@@ -26,15 +29,31 @@ export function buildSatelliteRecords(
     }
 
     const satRecData: SatRec[] = [];
+
     const satIds: Int32Array = new Int32Array(data.length);
+    const satCommercialNames: string[] = [];
+    const satCosparIds: string[] = [];
+
+    const satMetadata: SatMetadata[] = [];
 
     for (const item of data) {
         const processed = json2satrec(item);
-
         if (processed.error !== SatRecError.None) continue;
+
+        const epoch = parseEpochUtc(item.EPOCH);
+        if (!Number.isFinite(epoch)) continue; // data problem, not a bug. Skips the corrupted
 
         satIds[satRecData.length] = item.NORAD_CAT_ID;
         satRecData.push(processed);
+        satCommercialNames.push(item.OBJECT_NAME);
+        satCosparIds.push(item.OBJECT_ID);
+        satMetadata.push({
+            epoch: epoch,
+            inclination: item.INCLINATION,
+            meanMotion: item.MEAN_MOTION,
+            eccentricity: item.ECCENTRICITY,
+            revAtEpoch: item.REV_AT_EPOCH,
+        });
     }
 
     if (satRecData.length === 0) {
@@ -44,10 +63,37 @@ export function buildSatelliteRecords(
     const invalidSatCount = data.length - satRecData.length;
     const validSatIds: Int32Array = satIds.slice(0, satRecData.length);
 
+    assert(
+        validSatIds.length === satRecData.length,
+        '[PROCESSOR WORKER] Satellite ID array invalid.',
+    );
+
+    assert(
+        satCommercialNames.length === satRecData.length,
+        '[PROCESSOR WORKER] Satellite commercial names array invalid.',
+    );
+
+    assert(
+        satCosparIds.length === satRecData.length,
+        '[PROCESSOR WORKER] Satellite COSPAR IDs array invalid',
+    );
+
+    assert(
+        satMetadata.length === satRecData.length,
+        '[PROCESSOR WORKER] Satellite metadata array invalid',
+    );
+
     return ok({
-        satRecData,
-        validSatIds,
-        invalidSatCount,
+        retained: {
+            satRecData,
+            validSatIds,
+            invalidSatCount,
+            satMetadata,
+        },
+        transient: {
+            satCommercialNames,
+            satCosparIds,
+        },
     });
 }
 

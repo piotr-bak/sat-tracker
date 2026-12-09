@@ -8,6 +8,7 @@ import type {
     WorkerError,
 } from './protocol';
 import { loadSnapshot } from './snapshot-loader';
+import { isValidSlot } from './utils';
 
 type WorkerState =
     | { status: 'idle' }
@@ -33,6 +34,7 @@ function fail(error: WorkerError): void {
 
 async function handleInit(message: InboundMsgOf<'init'>): Promise<void> {
     if (state.status !== 'idle') return; // a second init is ignored
+
     state = { status: 'loading' };
     send({ type: 'status', stage: 'loading' });
 
@@ -48,26 +50,43 @@ async function handleInit(message: InboundMsgOf<'init'>): Promise<void> {
         return;
     }
 
-    state = { status: 'ready', data: built.value, selectedIndex: undefined };
+    const { retained, transient } = built.value;
+
+    state = {
+        status: 'ready',
+        data: retained,
+        selectedIndex: undefined,
+    };
 
     // Transferring detaches the array it sends so the main thread gets a copy and the worker keeps the original
-    const idsForMainThread = built.value.validSatIds.slice();
+    const idsForMainThread = built.value.retained.validSatIds.slice();
+
     send(
         {
             type: 'ready',
             count: idsForMainThread.length,
-            invalidSatCount: built.value.invalidSatCount,
+            invalidSatCount: retained.invalidSatCount,
             droppedRowCount: snapshot.value.droppedCount,
             fetchedAtMs: snapshot.value.fetchedAtMs,
             validSatIds: idsForMainThread,
         },
         [idsForMainThread.buffer],
     );
+
+    send({
+        type: 'catalog',
+        satCommercialNames: transient.satCommercialNames,
+        satCosparIds: transient.satCosparIds,
+    });
 }
 
 function handleTick(message: InboundMsgOf<'tick'>): void {
     if (state.status !== 'ready') {
-        send({ type: 'error', error: { kind: 'not_ready' } });
+        send({
+            type: 'error',
+            error: { kind: 'not_ready' },
+            frameId: message.frameId,
+        });
         return;
     }
 
@@ -103,22 +122,34 @@ function handleSelect(message: InboundMsgOf<'select'>): void {
         send({ type: 'error', error: { kind: 'not_ready' } });
         return;
     }
+
     const { index } = message;
-    const isValidIndex =
-        index === undefined ||
-        (Number.isInteger(index) &&
-            index >= 0 &&
-            index < state.data.satRecData.length);
-    if (!isValidIndex) {
-        send({ type: 'error', error: { kind: 'invalid_selection', index } });
+
+    // deselect
+    if (index === undefined) {
+        state = { ...state, selectedIndex: index };
         return;
     }
-    state = { ...state, selectedIndex: index };
-}
 
-function handleGetDetails(_message: InboundMsgOf<'get_details'>) {
-    //TODO
-    return undefined;
+    assert(
+        isValidSlot(index, state.data.satRecData.length),
+        `[PROCESSOR WORKER] Satellite index ${index} not valid`,
+    );
+
+    const details = state.data.satMetadata[index];
+
+    assert(
+        details,
+        `[PROCESSOR WORKER] No satellite metadata available for satellite at index ${index}`,
+    );
+
+    state = { ...state, selectedIndex: index };
+    send({
+        type: 'selection-details',
+        requestId: message.requestId,
+        selectedIndex: index,
+        satMetadata: details,
+    });
 }
 
 async function dispatch(message: InboundMessage): Promise<void> {
@@ -131,9 +162,6 @@ async function dispatch(message: InboundMessage): Promise<void> {
             return;
         case 'select':
             handleSelect(message);
-            return;
-        case 'get_details':
-            handleGetDetails(message);
             return;
         default:
             return assertNever(message);
@@ -156,7 +184,11 @@ async function run(message: InboundMessage): Promise<void> {
         };
 
         if (state.status === 'loading') state = { status: 'failed', error };
-        send({ type: 'error', error });
+        send({
+            type: 'error',
+            error,
+            ...(message.type === 'tick' ? { frameId: message.frameId } : {}),
+        });
     }
 }
 

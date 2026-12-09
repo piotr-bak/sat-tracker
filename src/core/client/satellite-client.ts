@@ -12,12 +12,19 @@ export class SatelliteClient {
     readonly #worker: Worker;
     readonly #frameListeners = new Set<Listener<OutboundMsgOf<'frame'>>>();
     readonly #readyListeners = new Set<Listener<OutboundMsgOf<'ready'>>>();
+    readonly #catalogListeners = new Set<Listener<OutboundMsgOf<'catalog'>>>();
+    readonly #selectionDetailsListeners = new Set<
+        Listener<OutboundMsgOf<'selection-details'>>
+    >();
     readonly #errorListeners = new Set<Listener<OutboundMsgOf<'error'>>>();
     readonly #dataSnapshotUrl: string | undefined = undefined;
     #lastReady: OutboundMsgOf<'ready'> | undefined;
     #frameId = 0;
     #rafId: number | undefined = undefined;
     #lastFrameAtMs = 0;
+    #selectRequestId: number = 0;
+    #lastSelectRequestId: number | undefined = undefined;
+    #lastCatalog: OutboundMsgOf<'catalog'> | undefined;
     #isInitSent = false;
     #isDisposed = false;
     #inFlight = false;
@@ -49,13 +56,24 @@ export class SatelliteClient {
                 }
                 return;
 
+            case 'catalog':
+                this.#lastCatalog = msg;
+                this.#emit(this.#catalogListeners, msg);
+                return;
+
+            case 'selection-details':
+                if (msg.requestId !== this.#lastSelectRequestId) return;
+                this.#emit(this.#selectionDetailsListeners, msg);
+                return;
+
             case 'frame':
                 this.#inFlight = false;
                 this.#emit(this.#frameListeners, msg);
                 return;
 
+            //prettier-ignore
             case 'error':
-                this.#inFlight = false;
+                if (msg.frameId === this.#frameId) this.#inFlight = false;
                 this.#emit(this.#errorListeners, msg);
                 return;
 
@@ -100,7 +118,7 @@ export class SatelliteClient {
         try {
             cb(value);
         } catch (e) {
-            console.error('[SatelliteClient] listener threw', e);
+            console.error('[SatelliteClient] Callback listener threw', e);
         }
     }
 
@@ -137,8 +155,13 @@ export class SatelliteClient {
 
     select(index: number | undefined) {
         if (this.#isDisposed) return;
-        if (!this.#isInitSent) return;
-        this.#post({ type: 'select', index });
+        if (!this.#lastReady) return;
+        this.#lastSelectRequestId = ++this.#selectRequestId;
+        this.#post({
+            type: 'select',
+            requestId: this.#lastSelectRequestId,
+            index,
+        });
     }
 
     dispose() {
@@ -147,22 +170,40 @@ export class SatelliteClient {
         if (this.#rafId !== undefined) cancelAnimationFrame(this.#rafId);
         this.#rafId = undefined;
         this.#lastReady = undefined;
+        this.#lastCatalog = undefined;
+        this.#lastSelectRequestId = undefined;
         this.#worker.terminate();
         this.#frameListeners.clear();
         this.#readyListeners.clear();
+        this.#catalogListeners.clear();
+        this.#selectionDetailsListeners.clear();
         this.#errorListeners.clear();
     }
 
     onFrame(cb: Listener<OutboundMsgOf<'frame'>>) {
+        if (this.#isDisposed) return () => {};
         return this.#subscribe(this.#frameListeners, cb);
     }
 
     onReady(cb: Listener<OutboundMsgOf<'ready'>>) {
+        if (this.#isDisposed) return () => {};
         if (this.#lastReady) this.#callSafely(cb, this.#lastReady);
         return this.#subscribe(this.#readyListeners, cb);
     }
 
+    onCatalog(cb: Listener<OutboundMsgOf<'catalog'>>) {
+        if (this.#isDisposed) return () => {};
+        if (this.#lastCatalog) this.#callSafely(cb, this.#lastCatalog);
+        return this.#subscribe(this.#catalogListeners, cb);
+    }
+
+    onSelectionDetails(cb: Listener<OutboundMsgOf<'selection-details'>>) {
+        if (this.#isDisposed) return () => {};
+        return this.#subscribe(this.#selectionDetailsListeners, cb);
+    }
+
     onError(cb: Listener<OutboundMsgOf<'error'>>) {
+        if (this.#isDisposed) return () => {};
         return this.#subscribe(this.#errorListeners, cb);
     }
 }
