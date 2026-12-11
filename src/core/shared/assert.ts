@@ -1,5 +1,8 @@
 export class AssertionError extends Error {
-    'name': 'Assertion Error';
+    constructor(message: string) {
+        super(message);
+        this.name = 'Assertion Error';
+    }
 }
 
 export function assert(condition: unknown, message: string): asserts condition {
