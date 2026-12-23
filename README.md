@@ -110,4 +110,4 @@ A small etiquette note: CelesTrak enforces one download per data update (about e
 
 ## Lastly... What's with the name?
 
-It comes from *Battlestar Galactica*—the best sci-fi show ever made, obviously. In the show, [DRADIS](https://galactica.fandom.com/wiki/DRADIS) (Direction, Range, and Distance) is the sensor system used to track everything from incoming ordnance to celestial bodies, which felt fitting for watching ~16,700 metal specks orbit Earth.
+It comes from *Battlestar Galactica* - the best sci-fi show ever made, obviously. In the show, [DRADIS](https://galactica.fandom.com/wiki/DRADIS) (Direction, Range, and Distance) is the sensor system used to track everything from incoming ordnance to celestial bodies, which felt fitting for watching ~16,700 metal specks orbit Earth.
