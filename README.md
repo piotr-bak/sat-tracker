@@ -1,24 +1,24 @@
-# Satellite tracker
+# DRADIS - Satellite tracker
 
 Have you ever wondered how a satellite tracker works? Me too - and so I decided to build one.
-
-> 🪏 **Work in progress.** The data pipeline, the worker and the globe rendering are in place. Selection, orbit paths and a proper UI are next. Expect rough edges, and a README that sometimes lags behind the code.
 
 It shows every active satellite (about 16,700 right now) moving over a 3D globe, with positions computed live in your browser.
 Heavy computation is done off the main thread, binary data then is passed to Deck.gl.
 
-**Live demo:** https://sat-tracker-five.vercel.app
+**Live demo:** https://dradis.piotrbak.com
 
 ## Status
+
+> 🪏 **Work in progress.** This is a demo I work on whenever I have a moment to spare. Expect rough edges and a README that sometimes lags behind the code. Current progress is listed in the table below.
 
 | Area                                                              | State                                     |
 | ----------------------------------------------------------------- | ----------------------------------------- |
 | Daily data refresh (CelesTrak → validation → Vercel Blob)         | ✅ built, scheduled runs fire as intended |
 | Web worker: load data, SGP4 propagation, position frames          | ✅ built                                  |
 | Globe with satellites (MapLibre + deck.gl)                        | ✅ rendering                              |
-| Picking a satellite, details panel, orbit path                    | 🚧 next                                   |
-| Unit tests for the loader and propagation                         | 📋 planned                                |
-| Time controls, constellation filters                              | 💡 ideas                                  |
+| Picking a satellite, details panel, orbit path                    | 🪏 currently on the plate                 |
+| Unit tests for the loader and propagation                         | 🚧 next                                   |
+| Time controls, constellation filters                              | 📋 planned                                |
 | Offline cache (IndexedDB), data-age indicator                     | 💡 ideas                                  |
 | Split satellites across several workers, if profiling asks for it | 💡 ideas                                  |
 
@@ -45,7 +45,7 @@ flowchart LR
 Satellite positions are computed from orbital elements that CelesTrak publishes. They only change a few times a day and CelesTrak kindly asks users to download them no more than once per update. The pipeline is built around that:
 
 - **One caller.** A Vercel Cron job hits a route handler once a day - and that is the only thing that ever talks to CelesTrak. One visitor or a thousand cost CelesTrak exactly the same.
-- **OMM instead of TLE.** The classic TLE format has a 5-digit catalog number field that ran out this (2026) year, so new objects no longer fit. OMM (here as CSV) doesn't have that problem.
+- **OMM instead of TLE.** The classic TLE format has a 5-digit catalog number field that ran out in 2026, so new objects no longer fit. OMM (here as CSV) doesn't have that problem.
 - **Bad rows don't break the day.** Every row is validated with zod. Invalid rows are dropped and counted instead of failing the whole file.
 - **Integrity gate.** A minimum row count and a maximum share of dropped rows must pass before anything is written - so a bad day upstream will not overwrite (still good) data from yesterday.
 - **One file, served from a CDN.** The result is a single JSON snapshot in Vercel Blob. Browsers reach it through a tiny `/api/snapshot` route that redirects to the Blob CDN, so the multi-megabyte download never goes through a serverless function.
@@ -107,3 +107,7 @@ A small etiquette note: CelesTrak enforces one download per data update (about e
 - Orbit math: [satellite.js](https://github.com/shashwatak/satellite-js)
 - Rendering: [deck.gl](https://deck.gl) and [MapLibre](https://maplibre.org)
 - Basemap imagery: EOX
+
+## Lastly... What's with the name?
+
+It comes from *Battlestar Galactica*—the best sci-fi show ever made, obviously. In the show, [DRADIS](https://galactica.fandom.com/wiki/DRADIS) (Direction, Range, and Distance) is the sensor system used to track everything from incoming ordnance to celestial bodies, which felt fitting for watching ~16,700 metal specks orbit Earth.
