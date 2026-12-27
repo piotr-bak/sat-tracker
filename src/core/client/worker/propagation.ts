@@ -15,8 +15,8 @@ import {
     propagate,
     SatRecError,
 } from 'satellite.js';
-import { type Result, err, ok } from '@/core/shared/result';
 import { assert } from '@/core/shared/assert';
+import { type Result, err, ok } from '@/core/shared/result';
 import { parseEpochUtc } from './utils';
 
 export function buildSatelliteRecords(

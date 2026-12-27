@@ -1,8 +1,8 @@
 import 'server-only';
+import type { Snapshot } from '../../shared/omm/schemas';
 import type { BlobStoreError } from '@/core/server/errors';
 import { BlobNotFoundError, head, put } from '@vercel/blob';
 import { type Result, err, ok } from '@/core/shared/result';
-import type { Snapshot } from '../../shared/omm/schemas';
 
 // Snapshot path defined here and not in the constants.ts in order
 // not to drag a server env variable into the code that browser imports

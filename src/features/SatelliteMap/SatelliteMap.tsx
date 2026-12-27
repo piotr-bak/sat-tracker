@@ -1,8 +1,8 @@
 'use client';
 import { Map } from '@vis.gl/react-maplibre';
-import { StyleSpecification } from 'maplibre-gl';
-import 'maplibre-gl/dist/maplibre-gl.css';
+import { type StyleSpecification } from 'maplibre-gl';
 import { SatelliteLayers } from './SatelliteLayers';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
 const eoxStyle: StyleSpecification = {
     version: 8,

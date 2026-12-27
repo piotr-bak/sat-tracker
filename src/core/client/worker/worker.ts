@@ -1,5 +1,3 @@
-import { assert, assertNever } from '@/core/shared/assert';
-import { buildSatelliteRecords, computeFrame } from './propagation';
 import type {
     InboundMessage,
     InboundMsgOf,
@@ -7,6 +5,8 @@ import type {
     ProcessedSatRecData,
     WorkerError,
 } from './protocol';
+import { assert, assertNever } from '@/core/shared/assert';
+import { buildSatelliteRecords, computeFrame } from './propagation';
 import { loadSnapshot } from './snapshot-loader';
 import { isValidSlot } from './utils';
 

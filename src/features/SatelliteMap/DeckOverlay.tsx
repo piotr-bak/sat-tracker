@@ -1,4 +1,4 @@
-import { MapLibreOverlay, MapLibreOverlayProps } from '@deck.gl/maplibre';
+import { type MapLibreOverlayProps, MapLibreOverlay } from '@deck.gl/maplibre';
 import { useControl } from '@vis.gl/react-maplibre';
 
 // It's a component and not a plain function because useControl needs the map from React context

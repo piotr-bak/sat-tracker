@@ -1,6 +1,6 @@
-import styles from './page.module.scss';
 import { SatelliteMap } from '@/features/SatelliteMap';
 import { Scene } from '@/features/Scene';
+import styles from './page.module.scss';
 
 export default function Home() {
     return (

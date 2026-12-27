@@ -1,8 +1,8 @@
 'use client';
 
+import { type ReactNode, createContext, use } from 'react';
+import { type SatelliteClient } from '@/core/client/satellite-client';
 import { useSatelliteClient } from './use-satellite-client';
-import { SatelliteClient } from '@/core/client/satellite-client';
-import { createContext, ReactNode, use } from 'react';
 
 const SatelliteClientContext = createContext<SatelliteClient | undefined>(
     undefined,

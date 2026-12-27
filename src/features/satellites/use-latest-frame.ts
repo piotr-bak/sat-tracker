@@ -1,8 +1,8 @@
 'use client';
 
-import { SatelliteClient } from '@/core/client/satellite-client';
-import { OutboundMsgOf } from '@/core/client/worker/protocol';
 import { useEffect, useState } from 'react';
+import { type SatelliteClient } from '@/core/client/satellite-client';
+import { type OutboundMsgOf } from '@/core/client/worker/protocol';
 
 export function useLatestFrame(client: SatelliteClient | undefined) {
     const [frame, setFrame] = useState<OutboundMsgOf<'frame'>>();
