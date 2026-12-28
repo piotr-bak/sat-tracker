@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { exo } from '@/styles/fonts';
+import { exo, openSans } from '@/styles/fonts';
 import '@/styles/reset.scss';
 
 export const metadata: Metadata = {
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
     return (
-        <html lang="en" className={`${exo.variable}`}>
+        <html lang="en" className={`${exo.variable} ${openSans.variable}`}>
             <body>{children}</body>
         </html>
     );

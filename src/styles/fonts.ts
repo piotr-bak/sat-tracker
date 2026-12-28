@@ -8,7 +8,6 @@ export const exo = Exo({
 
 export const openSans = Open_Sans({
     subsets: ['latin'],
-    weight: ['300', '400', '600'],
     variable: '--font-open-sans',
     display: 'swap',
 })
