@@ -1,0 +1,102 @@
+.panel {
+    position: fixed;
+    z-index: 100;
+    top: 24px;
+    right: 28px;
+    width: 21rem;
+    min-height: 28.5rem;
+    font: {
+        weight: 300;
+    }
+}
+
+.panelHeader {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    margin: unset;
+}
+
+.button {
+    font: {
+        size: 2rem;
+    }
+    cursor: pointer;
+    background-color: unset;
+    border: unset;
+    color: oklch(97.015% 0.00011 271.152);
+}
+
+h2 {
+    font-size: 2rem;
+    margin-block: 12px;
+}
+
+.id {
+    text-transform: uppercase;
+    margin-block: 8px;
+}
+
+section {
+    padding-block-start: 4px;
+    margin-block-end: 8px;
+    &:not(:first-of-type) {
+        border-block-end: 1px solid oklch(88.531% 0.0001 271.152)
+    }
+    &:nth-child(2) {
+        padding-block-end: 8px;
+    }
+}
+
+.sectionLabel {
+    text-transform: uppercase;
+    font: {
+        size: .75rem;
+        weight: 600;
+    }
+}
+
+dl {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 8px;
+}
+
+dt,
+dd {
+    text-transform: capitalize;
+}
+dt {
+    text-align: left;
+}
+
+dd {
+    margin: 0;
+    text-align: right;
+}
+
+.metricPair {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+
+    dl {
+        display: flex;
+    }
+
+    dd {
+        text-transform: lowercase;
+    }
+}
+
+.verticalRow {
+    display: flex;
+    flex-direction: column-reverse;
+
+    dd {
+        font-size: 1.875rem;
+    }
+}
