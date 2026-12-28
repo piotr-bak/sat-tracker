@@ -8,6 +8,42 @@
     font: {
         weight: 300;
     }
+
+    h2 {
+        font-size: 2rem;
+        margin-block: 12px;
+    }
+
+    section {
+        padding-block-start: 4px;
+        margin-block-end: 8px;
+        &:not(:first-of-type) {
+            border-block-end: 1px solid oklch(88.531% 0.0001 271.152)
+        }
+        &:nth-child(2) {
+            padding-block-end: 8px;
+        }
+    }
+
+    dl {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 8px;
+    }
+
+    dt,
+    dd {
+        text-transform: capitalize;
+    }
+    dt {
+        text-align: left;
+    }
+
+    dd {
+        margin: 0;
+        text-align: right;
+    }
 }
 
 .panelHeader {
@@ -28,25 +64,9 @@
     color: oklch(97.015% 0.00011 271.152);
 }
 
-h2 {
-    font-size: 2rem;
-    margin-block: 12px;
-}
-
 .id {
     text-transform: uppercase;
     margin-block: 8px;
-}
-
-section {
-    padding-block-start: 4px;
-    margin-block-end: 8px;
-    &:not(:first-of-type) {
-        border-block-end: 1px solid oklch(88.531% 0.0001 271.152)
-    }
-    &:nth-child(2) {
-        padding-block-end: 8px;
-    }
 }
 
 .sectionLabel {
@@ -57,46 +77,21 @@ section {
     }
 }
 
-dl {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 12px;
-    row-gap: 8px;
-}
+.panel .metricPair {
+    grid-template-columns: auto auto;   // both columns only as wide as their content
+    justify-content: space-between;     // first goes left, second goes right
 
-dt,
-dd {
-    text-transform: capitalize;
-}
-dt {
-    text-align: left;
-}
-
-dd {
-    margin: 0;
-    text-align: right;
-}
-
-.metricPair {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    width: 100%;
-
-    dl {
-        display: flex;
-    }
-
-    dd {
-        text-transform: lowercase;
-    }
+    dd { text-transform: lowercase; }
 }
 
 .verticalRow {
     display: flex;
     flex-direction: column-reverse;
 
-    dd {
-        font-size: 1.875rem;
+    dt, dd { text-align: left; }
+    dd { font-size: 1.875rem; }
+
+    &:last-child {
+        dt, dd { text-align: right; }   // label and value flush right
     }
 }

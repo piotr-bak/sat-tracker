@@ -11,18 +11,18 @@
     }
     background-color: oklch(25.197% 0.00003 271.152 / 0.9);
     padding: 20px;
-}
 
-span,
-p,
-h2,
-dl,
-dd,
-dt {
-    cursor: default;
-}
+    span,
+    p,
+    h2,
+    dl,
+    dd,
+    dt {
+        cursor: default;
+    }
 
-p,
-h2 {
-    margin: unset;
+    p,
+    h2 {
+        margin: unset;
+    }
 }
