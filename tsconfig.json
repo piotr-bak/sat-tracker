@@ -6,7 +6,6 @@
         "skipLibCheck": true,
         "strict": true,
         "noEmit": true,
-        "esModuleInterop": true,
         "noUncheckedIndexedAccess": true,
         "noImplicitReturns": true,
         "noFallthroughCasesInSwitch": true,
@@ -32,7 +31,9 @@
         "**/*.tsx",
         ".next/types/**/*.ts",
         ".next/dev/types/**/*.ts",
-        "**/*.mts"
+        "**/*.mts",
+        ".storybook/preview.tsx",
+        ".storybook/main.ts"
     ],
     "exclude": ["node_modules"]
 }
