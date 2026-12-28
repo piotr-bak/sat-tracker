@@ -2,7 +2,7 @@
     font: {
         family: var(--font-open-sans),
     }
-    color: #f5f5f5;
+    color: oklch(97.015% 0.00011 271.152);
     border: {
         color: oklch(43.495% 0.00005 271.152);
         style: solid;
@@ -11,4 +11,18 @@
     }
     background-color: oklch(25.197% 0.00003 271.152 / 0.9);
     padding: 20px;
+}
+
+span,
+p,
+h2,
+dl,
+dd,
+dt {
+    cursor: default;
+}
+
+p,
+h2 {
+    margin: unset;
 }
