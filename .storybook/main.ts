@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineMain } from '@storybook/nextjs-vite/node';
 
 export default defineMain({
@@ -10,5 +11,10 @@ export default defineMain({
         '@storybook/addon-onboarding',
     ],
     framework: '@storybook/nextjs-vite',
-    staticDirs: ['../public'],
+    staticDirs: ['../public'], viteFinal: async (config) => {
+        const { mergeConfig } = await import('vite');
+        return mergeConfig(config, {
+            resolve: { alias: { '@': fileURLToPath(new URL('../src', import.meta.url)) } },
+        });
+    },
 });
