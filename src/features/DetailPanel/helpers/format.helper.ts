@@ -6,7 +6,7 @@ export function formatNumber(value: number | undefined, digits: number, unit: st
 
 export function formatLatLon(lat: number | undefined, lon: number | undefined) {
     if (lat === undefined || lon === undefined) return UNAVAILABLE;
-    return `${Math.abs(lat).toFixed(2)}° ${lat < 0 ? 'S' : 'N'} ${Math.abs(lon).toFixed(2)}° ${lon < 0 ? 'W' : 'E'}`;
+    return `${Math.abs(lat).toFixed(2)}° ${lat < 0 ? 'S' : 'N'}, ${Math.abs(lon).toFixed(2)}° ${lon < 0 ? 'W' : 'E'}`;
 }
 
 const epochFormat = new Intl.DateTimeFormat('en-GB', {
@@ -17,6 +17,6 @@ export const formatEpoch = (epochMs: number) => `${epochFormat.format(epochMs)} 
 
 export function formatAge(ms: number) {
     const minutes = Math.round(Math.abs(ms) / 60_000);
-    const text = `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')} min`;
+    const text = `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, '0')}min`;
     return ms < 0 ? `-${text}` : text;
 }

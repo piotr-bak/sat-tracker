@@ -1,63 +1,165 @@
+@use '@/styles/breakpoints.scss' as bp;
+
+$divider: 2px solid oklch(100% 0 0 / 0.15);
+$thumb: oklch(100% 0 0 / 0.3);
+
 .panel {
+    box-sizing: border-box;
     position: fixed;
     z-index: 100;
-    top: 24px;
-    right: 28px;
-    width: 21rem;
-    min-height: 28.5rem;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-height: max(40dvh, 17rem); // the rem floor covers short screens
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; // only .panelBody scrolls
+    padding: 0;
+
     font: {
         weight: 300;
+        size: 0.8rem;
+    }
+
+    @include bp.breakpoint('for-tablet-landscape-up') {
+        top: 24px;
+        right: 28px;
+        bottom: unset;
+        left: unset;
+        width: 21rem;
+        max-height: calc(100dvh - 48px);
     }
 
     h2 {
-        font-size: 2rem;
-        margin-block: 12px;
-    }
+        margin: 0;
+        font-size: 1.5rem;
+        line-height: 1.2;
+        font-family: var(--font-exo);
+        font-weight: 300;
+        overflow-wrap: anywhere;
 
-    section {
-        padding-block-start: 4px;
-        margin-block-end: 8px;
-        &:not(:first-of-type) {
-            border-block-end: 1px solid oklch(88.531% 0.0001 271.152)
-        }
-        &:nth-child(2) {
-            padding-block-end: 8px;
+        @include bp.breakpoint('for-tablet-landscape-up') {
+            font-size: 2rem;
+            padding-block-end: 4px;
         }
     }
 
     dl {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 12px;
-    row-gap: 8px;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 12px;
+        row-gap: 2px;
+        margin: 0;
     }
 
-    dt,
-    dd {
-        text-transform: capitalize;
-    }
     dt {
         text-align: left;
+        opacity: 0.7;
     }
 
     dd {
         margin: 0;
         text-align: right;
+        font-variant-numeric: tabular-nums;
     }
 }
 
 .panelHeader {
     display: flex;
-    width: 100%;
     justify-content: space-between;
     align-items: center;
-    margin: unset;
+    margin: 0;
+    padding: 4px 16px 0;
+
+    @include bp.breakpoint('for-tablet-portrait-up') {
+        padding-inline: 24px;
+    }
+
+    @include bp.breakpoint('for-tablet-landscape-up') {
+        padding-inline: 20px;
+    }
+}
+
+.panelBody {
+    min-height: 0; // lets it shrink inside the panel and scroll
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 16px calc(16px + env(safe-area-inset-bottom, 0px));
+
+    @include bp.breakpoint('for-tablet-portrait-up') {
+        display: grid; // position and orbital data side by side
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: start;
+        column-gap: 32px;
+        padding-inline: 24px;
+    }
+
+    @include bp.breakpoint('for-tablet-landscape-up') {
+        display: block;
+        padding: 0 20px 20px;
+    }
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        margin-block-end: 10px;
+    }
+
+    // clears the corner
+    &::-webkit-scrollbar-thumb {
+        background: $thumb;
+        border-radius: 3px;
+    }
+
+    // Firefox
+    @supports not selector(::-webkit-scrollbar) {
+        scrollbar-width: thin;
+        scrollbar-color: $thumb transparent;
+    }
+}
+
+.panelBody section {
+    padding-block: 6px;
+    border-block-end: $divider;
+
+    // name + NORAD ID
+    &:first-child {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 12px;
+        padding-block-start: 0;
+
+        @include bp.breakpoint('for-tablet-landscape-up') {
+            display: block;
+        }
+    }
+
+    // position
+    &:nth-child(2) {
+        @include bp.breakpoint('for-tablet-portrait-up') {
+            border-block-end: none;
+        }
+
+        @include bp.breakpoint('for-tablet-landscape-up') {
+            border-block-end: $divider;
+        }
+    }
+
+    &:last-child {
+        border-block-end: none;
+        padding-block-end: 0;
+    }
 }
 
 .button {
-    font: {
-        size: 2rem;
-    }
+    min-width: 44px;
+    min-height: 44px;
+    margin-inline-end: -12px;
+    font-size: 2rem;
     cursor: pointer;
     background-color: unset;
     border: unset;
@@ -65,33 +167,54 @@
 }
 
 .id {
+    margin: 0;
     text-transform: uppercase;
-    margin-block: 8px;
+    opacity: 0.7;
 }
 
 .sectionLabel {
+    display: block;
+    padding-block-end: 4px;
     text-transform: uppercase;
+    opacity: 0.7;
+
     font: {
-        size: .75rem;
-        weight: 600;
+        size: 0.8rem;
+    }
+
+    @include bp.breakpoint('for-tablet-landscape-up') {
+        padding-block-end: 8px;
     }
 }
 
 .panel .metricPair {
-    grid-template-columns: auto auto;   // both columns only as wide as their content
-    justify-content: space-between;     // first goes left, second goes right
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    padding-block-end: 8px;
 
-    dd { text-transform: lowercase; }
+    @include bp.breakpoint('for-tablet-landscape-up') {
+        padding-block-end: 24px;
+    }
 }
 
 .verticalRow {
     display: flex;
     flex-direction: column-reverse;
 
-    dt, dd { text-align: left; }
-    dd { font-size: 1.875rem; }
+    dt,
+    dd {
+        text-align: left;
+    }
+
+    dd {
+        font-size: 1.5rem;
+    }
 
     &:last-child {
-        dt, dd { text-align: right; }   // label and value flush right
+
+        dt,
+        dd {
+            text-align: right;
+        }
     }
 }

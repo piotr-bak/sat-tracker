@@ -44,30 +44,32 @@ export function DetailPanelView({ name, cospar, norad, position, details, cursor
                 <span className={styles.sectionLabel}>selected object</span>
                 <button type="button" className={styles.button} aria-label="Close" onClick={onClose}>×</button>
             </section>
-            <section>
-                <h2>{name}</h2>
-                {norad !== undefined && <p className={styles.id}>norad id: {norad}</p>}
-                {cospar && <p className={styles.id}>cospar id: {cospar}</p>}
-            </section>
-            <section>
-                <span className={styles.sectionLabel}>position</span>
-                <dl className={styles.metricPair}>
-                    <Row vertical label="altitude" value={formatNumber(altKm, 1, ' km')} />
-                    <Row vertical label="inertial speed" value={formatNumber(speedKmS, 2, ' km/s')} />
-                </dl>
-                <dl>
-                    <Row label="lat / lon" value={formatLatLon(position?.lat, position?.lon)} />
-                </dl>
-            </section>
-
-            {details ? (
-                <dl>
-                    <Row label="inclination" value={formatNumber(details.inclination, 2, '°')} />
-                    <Row label="mean period" value={formatNumber(1440 / details.meanMotion, 1, ' min')} />
-                    <Row label="element epoch" value={formatEpoch(details.epoch)} />
-                    {cursorEpochMs !== undefined && <Row label="age at cursor" value={formatAge(cursorEpochMs - details.epoch)} />}
-                </dl>
-            ) : <span>Loading…</span>}
+            <div className={styles.panelBody}>
+                <section>
+                    <h2>{name}</h2>
+                    {norad !== undefined && <p><span className={styles.id}>norad id:</span> {norad}</p>}
+                </section>
+                <section>
+                    <span className={styles.sectionLabel}>position & speed</span>
+                    <dl className={styles.metricPair}>
+                        <Row vertical label="Altitude" value={formatNumber(altKm, 1, ' km')} />
+                        <Row vertical label="Inertial speed" value={formatNumber(speedKmS, 2, ' km/s')} />
+                    </dl>
+                    <dl>
+                        <Row label="Lat / Lon" value={formatLatLon(position?.lat, position?.lon)} />
+                    </dl>
+                </section>
+                <section>
+                    <span className={styles.sectionLabel}>orbital data</span>
+                    <dl>
+                        <Row label="COSPAR ID" value={cospar ?? '—'} />
+                        <Row label="Inclination" value={details ? formatNumber(details.inclination, 2, '°') : '—'} />
+                        <Row label="Mean period" value={details ? formatNumber(1440 / details.meanMotion, 1, ' min') : '—'} />
+                        <Row label="Element epoch" value={details ? formatEpoch(details.epoch) : '—'} />
+                        <Row label="Data age" value={details && cursorEpochMs !== undefined ? formatAge(cursorEpochMs - details.epoch) : '—'} />
+                    </dl>
+                </section>
+            </div>
         </Panel>
     );
 }
