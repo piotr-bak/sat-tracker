@@ -46,7 +46,6 @@ export function useAllSatellitesLayer() {
             },
         });
 
-
         return [satellites]
 
     }, [frame, select]);
