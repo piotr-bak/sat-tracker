@@ -1,6 +1,7 @@
 'use client';
 import { Map } from '@vis.gl/react-maplibre';
 import { type StyleSpecification } from 'maplibre-gl';
+import { DampedDrag } from './DampedDrag';
 import { SatelliteLayers } from './SatelliteLayers';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
@@ -40,6 +41,7 @@ export function SatelliteMap() {
             maxZoom={5}
             style={{ width: '100%', height: '100%' }}
         >
+            <DampedDrag />
             <SatelliteLayers />
         </Map>
     );
