@@ -1,5 +1,6 @@
 import type {
     Frame,
+    ProcessedSatRecData,
     ProcessedState,
     SatMetadata,
     SatRecProcessingError,
@@ -135,4 +136,39 @@ export function computeFrame(
     }
 
     return { satPositions, visibilityMask, failedPropagationCount };
+}
+
+const ORBIT_SAMPLES = 180;
+
+export function computeOrbitPath(satRec: SatRec, meanMotion: number, epoch: Date): Float32Array<ArrayBuffer> | undefined {
+    const periodMs = (1440 / meanMotion) * 60_000;
+    const gmst = gstime(epoch);
+    const path = new Float32Array((ORBIT_SAMPLES + 1) * 3);
+
+    for (let i = 0; i < ORBIT_SAMPLES; i++) {
+        const time = new Date(epoch.getTime() + (i / ORBIT_SAMPLES) * periodMs);
+        const result = propagate(satRec, time);
+        if (!result) return undefined;
+        const gd = eciToGeodetic(result.position, gmst);
+        path.set([degreesLong(gd.longitude), degreesLat(gd.latitude), gd.height * 1000], i * 3);
+    }
+    path.copyWithin(ORBIT_SAMPLES * 3, 0, 3); // repeats the first point to close the path
+
+    // Keep neighbouring longitudes within 180° of each other (values may leave [-180, 180])
+    for (let i = 3; i < path.length; i += 3) {
+        const previous = path[i - 3];
+        const current = path[i];
+        if (current === undefined || previous === undefined) return;
+        path[i] = current - 360 * Math.round((current - previous) / 360);
+    }
+    return path;
+}
+
+export function selectedOrbit(data: ProcessedSatRecData, slot: number | undefined, epoch: Date) {
+    if (slot === undefined) return undefined;
+    const satRec = data.satRecData[slot];
+    const details = data.satMetadata[slot];
+    if (!satRec || !details) return undefined;
+    const path = computeOrbitPath(satRec, details.meanMotion, epoch);
+    return path && { slot, path };
 }

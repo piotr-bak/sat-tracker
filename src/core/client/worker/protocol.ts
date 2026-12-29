@@ -43,15 +43,15 @@ export type LoadedSnapshot = {
 export type InboundMessage =
     | { readonly type: 'init'; readonly url: string }
     | {
-          readonly type: 'tick';
-          readonly frameId: number;
-          readonly epochMs: number;
-      }
+        readonly type: 'tick';
+        readonly frameId: number;
+        readonly epochMs: number;
+    }
     | {
-          readonly type: 'select';
-          readonly requestId: number;
-          readonly index: number | undefined;
-      };
+        readonly type: 'select';
+        readonly requestId: number;
+        readonly index: number | undefined;
+    };
 
 export type InboundMsgOf<K extends InboundMessage['type']> = Extract<
     InboundMessage,
@@ -61,38 +61,39 @@ export type InboundMsgOf<K extends InboundMessage['type']> = Extract<
 export type OutboundMessage =
     | { readonly type: 'status'; readonly stage: 'loading' }
     | {
-          readonly type: 'ready';
-          readonly count: number;
-          readonly invalidSatCount: number; // counts satrecs that failed to initialize and rows rejected for bad epoch
-          readonly droppedRowCount: number; // rows rejected by client-side validation
-          readonly fetchedAtMs: number;
-          readonly validSatIds: Int32Array<ArrayBuffer>;
-      }
+        readonly type: 'ready';
+        readonly count: number;
+        readonly invalidSatCount: number; // counts satrecs that failed to initialize and rows rejected for bad epoch
+        readonly droppedRowCount: number; // rows rejected by client-side validation
+        readonly fetchedAtMs: number;
+        readonly validSatIds: Int32Array<ArrayBuffer>;
+    }
     | {
-          readonly type: 'catalog';
-          readonly satCommercialNames: string[];
-          readonly satCosparIds: string[];
-      }
+        readonly type: 'catalog';
+        readonly satCommercialNames: string[];
+        readonly satCosparIds: string[];
+    }
     | {
-          readonly type: 'selection-details';
-          readonly requestId: number;
-          readonly selectedIndex: number;
-          readonly satMetadata: SatMetadata;
-      }
+        readonly type: 'selection-details';
+        readonly requestId: number;
+        readonly selectedIndex: number;
+        readonly satMetadata: SatMetadata;
+    }
     | {
-          readonly type: 'frame';
-          readonly frameId: number;
-          readonly epochMs: number;
-          readonly positions: Float32Array<ArrayBuffer>;
-          readonly visibilityMask: Uint8Array<ArrayBuffer>;
-          readonly failedPropagationCount: number;
-          readonly computeMs: number;
-      }
+        readonly type: 'frame';
+        readonly frameId: number;
+        readonly epochMs: number;
+        readonly positions: Float32Array<ArrayBuffer>;
+        readonly visibilityMask: Uint8Array<ArrayBuffer>;
+        readonly failedPropagationCount: number;
+        readonly orbit: { readonly slot: number; readonly path: Float32Array<ArrayBuffer> } | undefined;
+        readonly computeMs: number;
+    }
     | {
-          readonly type: 'error';
-          readonly error: WorkerError;
-          readonly frameId?: number;
-      };
+        readonly type: 'error';
+        readonly error: WorkerError;
+        readonly frameId?: number;
+    };
 
 export type OutboundMsgOf<K extends OutboundMessage['type']> = Extract<
     OutboundMessage,

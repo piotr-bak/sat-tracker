@@ -6,7 +6,7 @@ import type {
     WorkerError,
 } from './protocol';
 import { assert, assertNever } from '@/core/shared/assert';
-import { buildSatelliteRecords, computeFrame } from './propagation';
+import { buildSatelliteRecords, computeFrame, selectedOrbit } from './propagation';
 import { loadSnapshot } from './snapshot-loader';
 import { isValidSlot } from './utils';
 
@@ -14,10 +14,10 @@ type WorkerState =
     | { status: 'idle' }
     | { status: 'loading' }
     | {
-          status: 'ready';
-          data: ProcessedSatRecData;
-          selectedIndex: number | undefined;
-      }
+        status: 'ready';
+        data: ProcessedSatRecData;
+        selectedIndex: number | undefined;
+    }
     | { status: 'failed'; error: WorkerError };
 
 let state: WorkerState = { status: 'idle' };
@@ -97,10 +97,13 @@ function handleTick(message: InboundMsgOf<'tick'>): void {
     );
 
     const startedAtMs = performance.now();
+    const epoch = new Date(message.epochMs);
     const frame = computeFrame(
         state.data.satRecData,
-        new Date(message.epochMs),
+        epoch
     );
+    const orbit = selectedOrbit(state.data, state.selectedIndex, epoch);
+
     const computeMs = performance.now() - startedAtMs;
 
     send(
@@ -111,9 +114,10 @@ function handleTick(message: InboundMsgOf<'tick'>): void {
             positions: frame.satPositions,
             visibilityMask: frame.visibilityMask,
             failedPropagationCount: frame.failedPropagationCount,
+            orbit,
             computeMs,
         },
-        [frame.satPositions.buffer, frame.visibilityMask.buffer],
+        [frame.satPositions.buffer, frame.visibilityMask.buffer, orbit ? orbit.path.buffer : ''],
     );
 }
 

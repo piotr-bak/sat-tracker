@@ -13,12 +13,11 @@ import { useLatestFrame } from '@/features/satellites/use-latest-frame';
 const filter = new DataFilterExtension({ filterSize: 1 });
 
 const DEFAULT_COLOR: [number, number, number, number] = [255, 255, 255, 220];
-const SELECTED_COLOR: [number, number, number, number] = [255, 190, 0, 255];
 
 export function useAllSatellitesLayer() {
     const client = useSatelliteClientContext();
     const frame = useLatestFrame(client);
-    const { selection, select } = useSelection();
+    const { select } = useSelection();
 
 
     return useMemo(() => {
@@ -47,24 +46,8 @@ export function useAllSatellitesLayer() {
             },
         });
 
-        const highlight =
-            selection !== undefined
-            && frame.visibilityMask[selection] === 1 &&
-            new ScatterplotLayer({
-                id: 'selected-satellite',
-                data: {
-                    length: 1,
-                    attributes: {
-                        getPosition: { value: frame.positions.slice(selection * 3, selection * 3 + 3), size: 3 },
-                    },
-                },
-                billboard: true,
-                radiusUnits: 'pixels',
-                getRadius: 3,
-                getFillColor: SELECTED_COLOR,
-            });
 
-        return [satellites, highlight]
+        return [satellites]
 
-    }, [frame, selection, select]);
+    }, [frame, select]);
 }
