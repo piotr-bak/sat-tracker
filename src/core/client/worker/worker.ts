@@ -106,6 +106,15 @@ function handleTick(message: InboundMsgOf<'tick'>): void {
 
     const computeMs = performance.now() - startedAtMs;
 
+    const transfer: Transferable[] = [
+        frame.satPositions.buffer,
+        frame.visibilityMask.buffer,
+    ];
+
+    if (orbit) {
+        transfer.push(orbit.path.buffer);
+    }
+
     send(
         {
             type: 'frame',
@@ -117,7 +126,7 @@ function handleTick(message: InboundMsgOf<'tick'>): void {
             orbit,
             computeMs,
         },
-        [frame.satPositions.buffer, frame.visibilityMask.buffer, orbit ? orbit.path.buffer : ''],
+        transfer,
     );
 }
 
