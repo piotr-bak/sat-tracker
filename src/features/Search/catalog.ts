@@ -20,8 +20,8 @@ export function createCatalog(
 ): SatCatalog {
     assert(
         norad.length === count &&
-            names.length === count &&
-            cospar.length === count,
+        names.length === count &&
+        cospar.length === count,
         '[VALIDATE SAT CATALOG DATA] Satellite data array length mismatch',
     );
 
@@ -83,21 +83,25 @@ export function searchCatalog(
             nameKey[i] ?? '',
             cosparKey[i] ?? '',
         );
+
+        if (!tier) continue;
+
         switch (tier) {
             case 'EXACT':
-                if (exact.length <= max) exact.push(i);
+                if (exact.length < max) exact.push(i);
                 break;
 
             case 'PREFIX':
-                if (prefix.length <= max) prefix.push(i);
+                if (prefix.length < max) prefix.push(i);
                 break;
 
             case 'CONTAINS':
-                if (contains.length <= max) contains.push(i);
+                if (contains.length < max) contains.push(i);
                 break;
         }
+
         // stop scanning once exact matches alone fill the list (e.g., many fragments/debris of the same object)
-        if (exact.length > max) break;
+        if (exact.length >= max) break;
     }
     const merged = [...exact, ...prefix, ...contains];
     return { slots: merged.slice(0, max), truncated: merged.length > max };
