@@ -32,7 +32,7 @@ export function SatelliteLayers() {
     const layers = [allSatellites, orbitHighlight].filter((layer) => layer !== undefined);
 
     return <DeckOverlay
-        interleaved={true}
+        interleaved={false}
         views={views}
         layers={layers}
         pickingRadius={5}

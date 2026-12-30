@@ -1,5 +1,4 @@
 import preview from '../../../.storybook/preview';
-
 import Navbar from './Navbar';
 
 const meta = preview.meta({

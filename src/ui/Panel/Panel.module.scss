@@ -1,6 +1,13 @@
 .panel {
-    &::-webkit-scrollbar { width: 6px; }
-    &::-webkit-scrollbar-track { margin: 10px 0; } // match your corner radius
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        margin: 10px 0;
+    }
+
+    // match your corner radius
     &::-webkit-scrollbar-thumb {
         background: oklch(100% 0 0 / 0.3);
         border-radius: 3px;
@@ -11,19 +18,26 @@
         scrollbar-width: thin;
         scrollbar-color: oklch(100% 0 0 / 0.3) transparent;
     }
-    
+
     font: {
         family: var(--font-open-sans);
     }
+
     color: oklch(97.015% 0.00011 271.152);
+
     border: {
         color: oklch(43.495% 0.00005 271.152);
         style: solid;
         width: 3px;
         radius: 10px;
     }
+
     background-color: oklch(25.197% 0.00003 271.152 / 0.9);
-    padding: 10px 20px 20px;
+    // background: rgba(4, 20, 0, 0.75); // about the same shade as now over black
+    // border: 1px solid rgb(255 255 255 / 0.12);
+    // -webkit-backdrop-filter: blur(12px);
+    // backdrop-filter: blur(12px);
+    // padding: 10px 20px 20px;
 
     span,
     p,

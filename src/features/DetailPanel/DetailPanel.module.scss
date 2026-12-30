@@ -7,7 +7,7 @@ $thumb: oklch(100% 0 0 / 0.3);
     box-sizing: border-box;
     position: fixed;
     z-index: 100;
-    bottom: 0;
+    bottom: 48px;
     left: 0;
     width: 100%;
     max-height: max(40dvh, 17rem); // the rem floor covers short screens
