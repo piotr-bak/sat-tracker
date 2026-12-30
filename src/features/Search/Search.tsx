@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { Panel } from "@/ui/Panel/Panel";
 import { useSatelliteClientContext } from "../satellites/satellite-context";
+import { useSelection } from "../satellites/selection-context";
 import { searchCatalog } from "./catalog";
 import { useSatelliteCatalog } from "./use-satellite-catalog";
 import styles from './Search.module.scss';
-import { useSelection } from "../satellites/selection-context";
 
 
 export function Search() {
@@ -29,18 +29,20 @@ export function Search() {
                 disabled={!data}
                 onChange={(e) => setQuery(e.target.value)}
             />
-            <div className={styles.resultContainer}>
+            <Panel className={styles.resultContainer}>
                 <ul className={styles.list}>
                     {result?.slots.map((slot) => (
                         <li key={slot}>
-                            <button type="button" onClick={() => { select(slot); setQuery(''); }}>
-                                {data?.names[slot]} ({data?.noradIds[slot]});
-                            </button>
+                            <div role="button" className={styles.searchEntry} onClick={() => { select(slot); setQuery(''); }}>
+                                <span className={styles.entryName}>{data?.names[slot]}</span>
+                                <span className={styles.entryNorad}>NORAD ID: {data?.noradIds[slot]}</span>
+                                <span className={styles.entryCospar}>COSPAR ID: {data?.index.cosparKey[slot]}</span>
+                            </div>
                         </li>
                     ))}
                 </ul>
                 {result?.truncated && <p>More matches exist, keep typing</p>}
-            </div>
+            </Panel>
         </Panel>
     )
 }
