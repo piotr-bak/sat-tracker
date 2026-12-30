@@ -1,5 +1,7 @@
+@use '../../styles/tokens' as tokens;
+
 .scene {
-    background-color: black;
+    background-color: tokens.$void;
     width: 100%;
     height: 100%;
 }
