@@ -1,13 +1,14 @@
-import { Exo, Open_Sans } from 'next/font/google';
+import { B612, Space_Grotesk } from 'next/font/google';
 
-export const exo = Exo({
+export const exo = Space_Grotesk({
     subsets: ['latin'],
-    variable: '--font-exo',
+    variable: '--font-primary',
     display: 'swap',
 });
 
-export const openSans = Open_Sans({
+export const openSans = B612({
     subsets: ['latin'],
-    variable: '--font-open-sans',
+    weight: ['400', '700'],
+    variable: '--font-secondary',
     display: 'swap',
 })
