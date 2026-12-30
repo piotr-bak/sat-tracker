@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { exo, openSans } from '@/styles/fonts';
 import '@/styles/reset.scss';
+import '@/styles/globals.scss';
 
 export const metadata: Metadata = {
     title: 'DRADIS - Satellite Tracker',
