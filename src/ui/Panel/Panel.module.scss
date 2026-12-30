@@ -1,38 +1,47 @@
+@use '@/styles/mixins' as mixins;
+@use '@/styles/_tokens' as tokens;
+
 .panel {
+    @include mixins.glass-panel();
+
     &::-webkit-scrollbar {
-        width: 6px;
+        width: 12px;
+        background-color: tokens.$glass;
     }
 
     &::-webkit-scrollbar-track {
-        margin: 10px 0;
+        margin: 15px 0;
     }
 
-    // match your corner radius
     &::-webkit-scrollbar-thumb {
-        background: oklch(100% 0 0 / 0.3);
+        background: tokens.$muted;
         border-radius: 3px;
+
+        &:hover {
+            background: tokens.$text;
+        }
     }
 
     // Firefox
     @supports not selector(::-webkit-scrollbar) {
         scrollbar-width: thin;
-        scrollbar-color: oklch(100% 0 0 / 0.3) transparent;
+        //scrollbar-color: oklch(100% 0 0 / 0.3) transparent;
     }
 
     font: {
-        family: var(--font-open-sans);
+        family: var(--font-secondary);
     }
 
-    color: oklch(97.015% 0.00011 271.152);
+    //color: oklch(97.015% 0.00011 271.152);
 
-    border: {
-        color: oklch(43.495% 0.00005 271.152);
-        style: solid;
-        width: 3px;
-        radius: 10px;
-    }
+    // border: {
+    //     color: oklch(43.495% 0.00005 271.152);
+    //     style: solid;
+    //     width: 3px;
+    //     radius: 10px;
+    // }
 
-    background-color: oklch(25.197% 0.00003 271.152 / 0.9);
+    // background-color: oklch(25.197% 0.00003 271.152 / 0.9);
     // background: rgba(4, 20, 0, 0.75); // about the same shade as now over black
     // border: 1px solid rgb(255 255 255 / 0.12);
     // -webkit-backdrop-filter: blur(12px);
