@@ -40,6 +40,7 @@ export function SatelliteMap() {
             minZoom={-2}
             maxZoom={5}
             style={{ width: '100%', height: '100%' }}
+            attributionControl={false}
         >
             <DampedDrag />
             <SatelliteLayers />
