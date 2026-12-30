@@ -6,6 +6,7 @@ import { useSatelliteClientContext } from "../satellites/satellite-context";
 import { searchCatalog } from "./catalog";
 import { useSatelliteCatalog } from "./use-satellite-catalog";
 import styles from './Search.module.scss';
+import { useSelection } from "../satellites/selection-context";
 
 
 export function Search() {
@@ -14,6 +15,7 @@ export function Search() {
     const [query, setQuery] = useState('');
 
     const result = data && searchCatalog(data.index, query);
+    const { select } = useSelection();
 
     return (
         <Panel className={styles.panel}>
@@ -27,16 +29,18 @@ export function Search() {
                 disabled={!data}
                 onChange={(e) => setQuery(e.target.value)}
             />
-            <ul className={styles.list}>
-                {result?.slots.map((slot) => (
-                    <li key={slot}>
-                        <button type="button" onClick={() => { client?.select(slot); setQuery(''); }}>
-                            {data?.names[slot]} ({data?.noradIds[slot]});
-                        </button>
-                    </li>
-                ))}
-            </ul>
-            {result?.truncated && <p>More matches exist, keep typing</p>}
+            <div className={styles.resultContainer}>
+                <ul className={styles.list}>
+                    {result?.slots.map((slot) => (
+                        <li key={slot}>
+                            <button type="button" onClick={() => { select(slot); setQuery(''); }}>
+                                {data?.names[slot]} ({data?.noradIds[slot]});
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+                {result?.truncated && <p>More matches exist, keep typing</p>}
+            </div>
         </Panel>
     )
 }
