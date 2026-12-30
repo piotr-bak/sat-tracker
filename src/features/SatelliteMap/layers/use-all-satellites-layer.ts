@@ -12,7 +12,7 @@ import { useLatestFrame } from '@/features/satellites/use-latest-frame';
 // See computeFrame() in core/client/worker/propagation.ts
 const filter = new DataFilterExtension({ filterSize: 1 });
 
-const DEFAULT_COLOR: [number, number, number, number] = [255, 255, 255, 220];
+const DEFAULT_COLOR: [number, number, number, number] = [126, 166, 255, 220];
 
 export function useAllSatellitesLayer() {
     const client = useSatelliteClientContext();

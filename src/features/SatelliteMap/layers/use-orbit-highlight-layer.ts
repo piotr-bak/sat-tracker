@@ -61,7 +61,7 @@ export class GlobeOcclusionExtension extends LayerExtension {
 }
 const occlusion = new GlobeOcclusionExtension();
 
-const SELECTED_COLOR: [number, number, number, number] = [0, 212, 255, 255];
+const SELECTED_COLOR: [number, number, number, number] = [179, 205, 255, 255];
 
 export function useOrbitHighlightLayer() {
     const client = useSatelliteClientContext();
@@ -107,7 +107,7 @@ export function useOrbitHighlightLayer() {
             id: 'selected-satellite-ground-link',
             data: nadirPath ? [nadirPath] : [],
             getPath: (path) => path,
-            getColor: [0, 212, 255, 160],
+            getColor: SELECTED_COLOR,
             getWidth: 2,
             widthUnits: 'pixels',
             billboard: true,
