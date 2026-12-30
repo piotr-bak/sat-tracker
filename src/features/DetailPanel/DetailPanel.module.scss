@@ -1,4 +1,6 @@
 @use '@/styles/breakpoints.scss' as bp;
+@use '@/styles/_tokens.scss' as tokens;
+
 
 $divider: 2px solid oklch(100% 0 0 / 0.15);
 $thumb: oklch(100% 0 0 / 0.3);
@@ -7,7 +9,7 @@ $thumb: oklch(100% 0 0 / 0.3);
     box-sizing: border-box;
     position: fixed;
     z-index: 100;
-    bottom: 48px;
+    bottom: 0;
     left: 0;
     width: 100%;
     max-height: max(40dvh, 17rem); // the rem floor covers short screens
@@ -15,6 +17,7 @@ $thumb: oklch(100% 0 0 / 0.3);
     flex-direction: column;
     overflow: hidden; // only .panelBody scrolls
     padding: 0;
+    color: tokens.$text;
 
     font: {
         weight: 300;
@@ -26,7 +29,7 @@ $thumb: oklch(100% 0 0 / 0.3);
         right: 28px;
         bottom: unset;
         left: unset;
-        width: 21rem;
+        width: 22rem;
         max-height: calc(100dvh - 48px);
     }
 
@@ -34,7 +37,7 @@ $thumb: oklch(100% 0 0 / 0.3);
         margin: 0;
         font-size: 1.5rem;
         line-height: 1.2;
-        font-family: var(--font-exo);
+        font-family: var(--font-primary);
         font-weight: 300;
         overflow-wrap: anywhere;
 
@@ -54,7 +57,7 @@ $thumb: oklch(100% 0 0 / 0.3);
 
     dt {
         text-align: left;
-        opacity: 0.7;
+        color: tokens.$muted;
     }
 
     dd {
@@ -163,20 +166,20 @@ $thumb: oklch(100% 0 0 / 0.3);
     cursor: pointer;
     background-color: unset;
     border: unset;
-    color: oklch(97.015% 0.00011 271.152);
+    color: tokens.$text;
 }
 
 .id {
     margin: 0;
     text-transform: uppercase;
-    opacity: 0.7;
+    color: tokens.$muted;
 }
 
 .sectionLabel {
     display: block;
     padding-block-end: 4px;
     text-transform: uppercase;
-    opacity: 0.7;
+    color: tokens.$muted;
 
     font: {
         size: 0.8rem;
